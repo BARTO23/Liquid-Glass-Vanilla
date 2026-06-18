@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Glass Form</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <form class="glassForm">
+    <h2 class="formTitle">Ingresa</h2>
+
+    <div class="glassInput">
+      <input type="email" placeholder="Correo electrónico" class="inputField">
+    </div>
+
+    <div class="glassInput">
+      <input type="password" placeholder="Contraseña" class="inputField">
+    </div>
+
+    <div class="glassInput glassTextarea">
+      <textarea placeholder="Mensaje (opcional)" class="inputField"></textarea>
+    </div>
+
+    <button type="submit" class="glassBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/>
+        <path d="M12 5v14"/>
+      </svg>
+    </button>
+  </form>
+
+  <svg style="display: none">
+    <filter id="container-glass" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+      <feDisplacementMap in="SourceGraphic" in2="blur" scale="77" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="btn-glass" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="2" seed="42" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+      <feDisplacementMap in="SourceGraphic" in2="blur" scale="30" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+</body>
+</html>
